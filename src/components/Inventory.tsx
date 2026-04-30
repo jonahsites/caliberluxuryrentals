@@ -5,10 +5,10 @@ import { X, ArrowUpRight, Search, Filter } from 'lucide-react';
 const categories = ["All", "Lamborghini", "Bentley", "Rolls Royce", "Mercedes", "BMW", "Corvette", "Tesla", "Cadillac", "Audi", "Toyota"];
 
 const cars = [
-  { id: 1, name: "Lamborghini Huracan Performante", category: "Lamborghini", price: 1495, hp: 631, speed: "201 MPH", image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&q=80&w=800" },
-  { id: 2, name: "Miami Blue Lamborghini Urus", category: "Lamborghini", price: 1195, hp: 641, speed: "190 MPH", image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=800" },
-  { id: 3, name: "Bentley Continental GT", category: "Bentley", price: 1195, hp: 626, speed: "207 MPH", image: "https://images.unsplash.com/photo-1621135802920-133df287f2a6?auto=format&fit=crop&q=80&w=800" },
-  { id: 4, name: "Grey Lamborghini Urus", category: "Lamborghini", price: 1195, hp: 641, speed: "190 MPH", image: "https://images.unsplash.com/photo-1608508644127-ba99d77ee8f0?auto=format&fit=crop&q=80&w=800" },
+  { id: 1, name: "Lamborghini Huracan Performante", category: "Lamborghini", price: 1495, hp: 631, speed: "201 MPH", image: "https://static.wixstatic.com/media/5090d3_bfce031c79644a38a2bc95a15ed94ce7~mv2.jpg/v1/fill/w_1264,h_1376,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/L1120122.jpg" },
+  { id: 2, name: "Lamborghini Urus (Austin Edition)", category: "Lamborghini", price: 1195, hp: 641, speed: "190 MPH", image: "https://static.wixstatic.com/media/5090d3_06dc2345dd30400ab87636966e2cd0c6~mv2.jpg/v1/fill/w_1264,h_842,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC1382.jpg" },
+  { id: 3, name: "Bentley Continental GT", category: "Bentley", price: 1195, hp: 626, speed: "207 MPH", image: "https://static.wixstatic.com/media/5090d3_83e886164a054f40a39c889feafb4d3d~mv2.jpg/v1/fill/w_2940,h_716,fp_0.50_0.71,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC1904.jpg" },
+  { id: 4, name: "Lamborghini Aventador S", category: "Lamborghini", price: 1995, hp: 730, speed: "217 MPH", image: "https://static.wixstatic.com/media/5090d3_06dc2345dd30400ab87636966e2cd0c6~mv2.jpg/v1/fill/w_1264,h_842,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC1382.jpg" },
   { id: 5, name: "Rolls Royce Ghost", category: "Rolls Royce", price: 995, hp: 563, speed: "155 MPH", image: "https://images.unsplash.com/photo-1631215233157-5b865668d90f?auto=format&fit=crop&q=80&w=800" },
   { id: 6, name: "Mercedes G Wagon", category: "Mercedes", price: 895, hp: 577, speed: "149 MPH", image: "https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&q=80&w=800" },
   { id: 7, name: "Maybach S650", category: "Maybach", price: 895, hp: 621, speed: "155 MPH", image: "https://images.unsplash.com/photo-1606148301667-463878b3112b?auto=format&fit=crop&q=80&w=800" },
@@ -110,40 +110,55 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
                 className="group relative bg-[#111112] border border-white/5 hover:border-accent/20 transition-all overflow-hidden"
               >
                 {/* Image */}
-                <div className="aspect-square overflow-hidden relative">
+                <div className="aspect-video overflow-hidden relative">
                   <img 
                     src={car.image} 
                     alt={car.name} 
                     className="w-full h-full object-cover grayscale opacity-60 group-hover:scale-110 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
                     referrerPolicy="no-referrer"
                   />
-                  <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-4 py-2 border border-white/10 rounded-sm">
-                    <span className="text-[10px] font-bold text-accent">${car.price}/D</span>
-                  </div>
+                  {car.price > 1000 && (
+                    <div className="absolute top-4 left-4 bg-accent text-black px-3 py-1 text-[8px] font-black uppercase tracking-[0.2em] skew-x-[-15deg]">
+                      <span className="skew-x-[15deg] block">Halo Series</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Info */}
-                <div className="p-8">
-                  <div className="text-[9px] uppercase tracking-widest text-white/30 mb-2">{car.category}</div>
-                  <h3 className="text-xl font-bold uppercase tracking-tighter mb-6 group-hover:text-accent transition-colors">{car.name}</h3>
-                  <div className="grid grid-cols-2 gap-4 border-t border-white/5 pt-6">
-                    <div>
-                      <div className="text-[9px] uppercase text-white/20 tracking-widest mb-1">Horsepower</div>
-                      <div className="text-sm font-bold tracking-tighter">{car.hp} HP</div>
+                <div className="p-6">
+                  <h3 className="text-lg font-black uppercase tracking-tight mb-4 group-hover:text-accent transition-colors leading-tight min-h-[3rem]">
+                    {car.name}
+                  </h3>
+                  
+                  {/* Tiered Pricing */}
+                  <div className="flex flex-col gap-2 mb-6 font-mono">
+                    <div className="flex justify-between items-center text-[10px] border-b border-white/5 pb-2">
+                      <span className="text-white/30 uppercase">4 Hrs</span>
+                      <span className="text-white font-bold">${Math.round(car.price * 0.7)}</span>
                     </div>
-                    <div>
-                      <div className="text-[9px] uppercase text-white/20 tracking-widest mb-1">Max Speed</div>
-                      <div className="text-sm font-bold tracking-tighter">{car.speed}</div>
+                    <div className="flex justify-between items-center text-[10px] border-b border-white/5 pb-2">
+                      <span className="text-white/30 uppercase">24 Hrs</span>
+                      <span className="text-accent font-bold">${car.price}</span>
                     </div>
+                    <div className="flex justify-between items-center text-[10px]">
+                      <span className="text-white/30 uppercase">3 Days</span>
+                      <span className="text-white font-bold">${Math.round(car.price * 2.8)}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-between items-center pt-2">
+                    <div className="flex gap-4">
+                       <div className="text-[10px] font-bold text-white/30 uppercase">{car.hp} HP</div>
+                       <div className="text-[10px] font-bold text-white/30 uppercase">{car.speed}</div>
+                    </div>
+                    <button className="text-[10px] font-black uppercase tracking-widest text-accent flex items-center gap-2 group/btn">
+                      Reserve <ArrowUpRight size={14} className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform" />
+                    </button>
                   </div>
                 </div>
 
-                {/* Bottom Bar */}
+                {/* Bottom Bar highlight on group hover */}
                 <div className="absolute bottom-0 left-0 w-full h-[2px] bg-accent scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-                
-                <button className="absolute bottom-8 right-8 w-10 h-10 bg-accent text-black rounded-sm flex items-center justify-center translate-y-20 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all delay-100">
-                  <ArrowUpRight size={18} />
-                </button>
               </motion.div>
             ))}
           </AnimatePresence>

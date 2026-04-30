@@ -1,6 +1,5 @@
 import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import { ChevronRight, Menu, MapPin, Phone, ArrowUpRight, MousePointer2 } from "lucide-react";
-import Showcase from "./components/Showcase";
 import Inventory from "./components/Inventory";
 import { useState } from "react";
 
@@ -80,89 +79,175 @@ export default function App() {
         </button>
       </nav>
 
-      {/* HERO SECTION: ASYMMETRIC HUD LAYOUT */}
+      {/* HERO SECTION: CENTERED LAYOUT */}
       <motion.section 
         style={{ opacity: heroOpacity, scale: heroScale }}
-        className="relative z-10 min-h-screen flex flex-col justify-center items-center px-10 md:px-24 pt-32"
+        className="relative z-10 min-h-screen flex flex-col justify-center items-center px-6 pt-32 pb-20 overflow-hidden"
       >
-        <div className="w-full max-w-[1600px] grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 items-end">
-          {/* Left: Aggressive Typography */}
-          <div className="relative z-20">
-            <motion.div
-              initial={{ x: -50, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+        <div className="max-w-[1200px] w-full text-center flex flex-col items-center">
+          {/* Badge */}
+          <motion.div 
+            initial={{ y: -20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            className="flex items-center gap-3 mb-12 bg-white/5 px-6 py-2 rounded-full border border-white/10"
+          >
+            <MapPin size={12} className="text-accent" />
+            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-white">Rated #1 for Exotic Rentals in Austin on TripAdvisor</span>
+          </motion.div>
+
+          {/* Heading */}
+          <motion.div
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.2 }}
+          >
+            <h1 className="text-5xl md:text-8xl lg:text-[110px] font-bold leading-[0.9] uppercase tracking-tight mb-8">
+              The Ultimate Exotic <br/> 
+              <span className="text-accent underline decoration-white/10 underline-offset-8">Driving Experience</span>
+            </h1>
+            <p className="text-lg md:text-2xl text-white/60 max-w-3xl mx-auto leading-relaxed mb-12 font-serif italic text-balance px-4">
+              We rent the world's most exclusive cars, each hand-selected and meticulously maintained in-house by our expert technicians.
+            </p>
+          </motion.div>
+
+          {/* CTA Buttons */}
+          <motion.div 
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="flex flex-col sm:flex-row gap-6 mb-12"
+          >
+            <button 
+              onClick={() => window.location.href = "tel:5129981047"}
+              className="px-12 py-5 bg-accent text-black text-xs font-black uppercase tracking-[0.3em] rounded-sm hover:scale-105 transition-transform hud-glow"
             >
-              <div className="flex items-center gap-4 mb-8">
-                <div className="w-12 h-0.5 bg-accent" />
-                <span className="text-[10px] font-black uppercase tracking-[0.8em] text-accent">Distinction Ready</span>
-              </div>
-              <h1 className="text-7xl md:text-9xl lg:text-[140px] font-serif font-bold leading-[0.8] uppercase tracking-[-0.06em] mb-12">
-                Absolute <br/> 
-                <span className="text-outline">Distinction.</span>
-              </h1>
-              <div className="grid grid-cols-2 gap-12 max-w-md border-t border-white/10 pt-12">
-                <div>
-                  <p className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Fleet Scale</p>
-                  <p className="text-sm font-medium leading-relaxed font-serif italic text-white/80">Austin's most comprehensive registry of elite motorcars.</p>
-                </div>
-                <div>
-                  <p className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Service Hubs</p>
-                  <p className="text-sm font-medium leading-relaxed">North Austin / Downtown / Domain / Tech Ridge.</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Right: Technical Data + Visual */}
-          <div className="relative group">
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.3, duration: 1 }}
-              className="relative aspect-3/4 w-full bg-luxury-grey rounded-sm overflow-hidden corner-bracket"
+              Call Us Now
+            </button>
+            <button 
+              onClick={() => setShowInventory(true)}
+              className="px-12 py-5 border-2 border-accent text-accent text-xs font-black uppercase tracking-[0.3em] rounded-sm hover:bg-accent hover:text-black transition-all"
             >
-              <img 
-                src="https://static.wixstatic.com/media/dfb3c4_0fd7d8ad30e046cd8149d8b77cd62c79~mv2.jpeg/v1/fill/w_590,h_514,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Roller%20Pics_JPEG.jpeg" 
-                className="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-100 transition-editorial"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-black transition-opacity group-hover:opacity-40" />
-              
-              {/* HUD Elements on Image */}
-              <div className="absolute top-8 left-8 flex flex-col gap-1">
-                <span className="text-[8px] font-mono text-white/50 tracking-widest">SCAN_SEQ_082</span>
-                <div className="w-10 h-0.5 bg-accent" />
-              </div>
+              Pick a Location
+            </button>
+          </motion.div>
 
-              <div className="absolute bottom-8 left-8 right-8">
-                <div className="flex justify-between items-end">
-                  <div>
-                    <p className="text-4xl font-bold mb-1 tracking-tighter">CALIBER LUXE</p>
-                    <p className="text-[10px] uppercase tracking-[0.4em] text-accent font-bold">Austin's Leading Registry</p>
-                  </div>
-                  <MousePointer2 className="text-white/20 -rotate-12" size={32} />
+          <p className="text-[11px] font-black uppercase tracking-[0.4em] text-accent mb-20">We beat competitors' prices!</p>
+
+          {/* Location Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 w-full max-w-[1400px]">
+            {[
+              { name: "North Austin", img: "https://static.wixstatic.com/media/5090d3_14fbc9264fed4103a0ef95cad8a4cd66~mv2.jpg/v1/fill/w_1286,h_1004,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC2939.jpg" },
+              { name: "Downtown", img: "https://static.wixstatic.com/media/5090d3_06dc2345dd30400ab87636966e2cd0c6~mv2.jpg/v1/fill/w_1264,h_842,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC1382.jpg" },
+              { name: "The Domain", img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=400" },
+              { name: "Tech Ridge", img: "https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&q=80&w=400" },
+              { name: "Round Rock", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=400" },
+              { name: "Cedar Park", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=400" },
+            ].map((loc, i) => (
+              <div key={i} className="group cursor-pointer">
+                <div className="aspect-video overflow-hidden rounded-sm mb-3">
+                  <img src={loc.img} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" />
                 </div>
+                <p className="text-[10px] font-bold uppercase tracking-widest text-white/50 group-hover:text-accent group-hover:translate-x-1 transition-all">{loc.name}</p>
               </div>
-            </motion.div>
+            ))}
           </div>
-        </div>
-
-        {/* Global Specs - HUD Strips */}
-        <div className="w-full max-w-[1600px] mt-24 border-y border-white/5 grid grid-cols-2 lg:grid-cols-4 gap-0 divide-x divide-white/5">
-          {specs.map((spec, i) => (
-            <div key={i} className="px-10 py-12 flex flex-col gap-2 group cursor-crosshair hover:bg-accent/5 transition-colors">
-              <span className="text-[9px] font-mono text-white/20 tracking-widest uppercase">[{i.toString().padStart(2, '0')}] {spec.label}</span>
-              <span className="text-4xl font-bold tracking-tighter group-hover:text-accent transition-colors uppercase">{spec.val}</span>
-            </div>
-          ))}
         </div>
       </motion.section>
 
-      {/* SHOWCASE SECTION */}
-      <div id="fleet" className="relative z-10">
-        <Showcase />
-      </div>
+      {/* THE CALIBER EXPERIENCE */}
+      <section className="relative z-20 py-40 border-t border-white/5 bg-black">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <div className="flex flex-col lg:flex-row justify-between items-start gap-12 mb-20 pb-12 border-b border-white/5">
+            <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none shrink-0">
+              The Caliber <br/> Experience
+            </h2>
+            <p className="text-white/40 text-lg md:text-xl font-serif italic max-w-xl lg:text-right">
+              We design every detail to make your experience unforgettable. From easy booking to flexible pickup to a fleet that turns heads.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-12">
+            <div className="space-y-4">
+              {[
+                { title: "Top-Tier Fleet", desc: "Choose from a handpicked lineup of Lamborghinis, Ferraris, McLarens, Rolls-Royces, and more." },
+                { title: "Instant Booking", desc: "Our real-time booking system lets you lock in your ride in seconds, no security deposit required." },
+                { title: "Pickup & Dropoff", desc: "Whether you're in Downtown or Domain, we deliver and retrieve your vehicle where you need it." },
+                { title: "Fully Insured", desc: "Drive with peace of mind knowing your rental includes full insurance coverage and roadside support." },
+                { title: "Flexible Timeframes", desc: "Book by the hour, by the day, or for the weekend — with packages tailored to your perfect experience." },
+              ].map((item, i) => (
+                <div key={i} className="p-8 border border-white/5 bg-white/[0.01] hover:bg-white/[0.03] transition-colors cursor-default group">
+                  <h3 className="text-lg font-bold uppercase mb-2 group-hover:text-accent transition-colors">{item.title}</h3>
+                  <p className="text-xs text-white/30 leading-relaxed max-w-sm">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="relative rounded-sm overflow-hidden corner-bracket min-h-[600px]">
+              <img 
+                src="https://static.wixstatic.com/media/5090d3_e199fd5dd41e4d529d301ff15c852669~mv2.jpg/v1/fill/w_2048,h_770,fp_0.50_0.34,q_85,enc_avif,quality_auto/_DSC1791.jpg" 
+                className="w-full h-full object-cover" 
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="relative z-20 py-40 border-t border-white/5 bg-luxury-grey">
+        <div className="max-w-[1400px] mx-auto px-6">
+          <div className="text-center mb-24">
+            <h2 className="text-5xl md:text-8xl font-black uppercase tracking-tighter mb-8">How it Works</h2>
+            <p className="text-white/40 text-lg md:text-xl font-serif italic">Whether it's your first rental or your tenth — booking is fast, intuitive, and stress-free.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                step: "1. BOOKING",
+                desc: "Reserve your dream car online or by phone in just minutes.",
+                items: ["Pick your date and time", "Provide driver information", "Choose protection options", "Pay deposit or full amount"]
+              },
+              {
+                step: "2. INSURANCE",
+                desc: "Submit proof of coverage or choose our international protection.",
+                items: ["Call your insurance company", "Request your declarations pages", "Send to concierge@caliberz.com", "Add optional damage waivers"]
+              },
+              {
+                step: "3. PICKUP",
+                desc: "Arrive 15 minutes early for a quick walkthrough and waiver.",
+                items: ["Inspect vehicle condition", "Sign rental agreement", "1-on-1 driving tutorial", "Sign check-out form"]
+              },
+              {
+                step: "4. RETURN",
+                desc: "Drop off the car for a quick damage check and final receipt.",
+                items: ["Refuel & clear vehicle", "Inspect vehicle condition", "Receive your final receipt", "Snap & tag @CaliberLuxe"]
+              }
+            ].map((item, i) => (
+              <div key={i} className="flex flex-col">
+                <div className="text-center mb-8 px-4">
+                  <h3 className="text-xl font-black mb-4 uppercase">{item.step}</h3>
+                  <p className="text-sm text-white/40 leading-relaxed mb-8">{item.desc}</p>
+                </div>
+                <div className="bg-black/40 p-8 border border-white/10 rounded-sm flex-1">
+                  <ul className="space-y-4">
+                    {item.items.map((li, j) => (
+                      <li key={j} className="flex items-start gap-3">
+                        <div className="w-1 h-1 rounded-full bg-accent mt-1.5 shrink-0" />
+                        <span className="text-[11px] font-bold uppercase tracking-widest text-white/60">{li}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {/* Decorative Card Image/Graphic Placeholder */}
+                  <div className="mt-12 h-32 bg-white/[0.02] border border-dashed border-white/10 rounded flex items-center justify-center">
+                    <span className="text-[8px] font-mono text-white/10 tracking-[0.5em] uppercase">SYSTEM_READY_0{i+1}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* SERVICES: BENTO DATA GRID */}
       <section id="services" className="relative z-20 py-40 bg-black px-10 md:px-16">
@@ -189,7 +274,7 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               className="md:col-span-8 group relative bg-luxury-grey rounded-sm overflow-hidden border border-white/5 corner-bracket"
             >
-              <img src="https://static.wixstatic.com/media/dfb3c4_c0a36ab317df453aa2e9e293710567a1~mv2.jpg" className="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-editorial grayscale group-hover:grayscale-0" referrerPolicy="no-referrer" />
+              <img src="https://static.wixstatic.com/media/5090d3_06dc2345dd30400ab87636966e2cd0c6~mv2.jpg/v1/fill/w_1264,h_842,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC1382.jpg" className="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-editorial grayscale group-hover:grayscale-0" referrerPolicy="no-referrer" />
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent h-full" />
               <div className="absolute bottom-12 left-12">
                 <span className="text-[10px] font-bold text-accent mb-4 block uppercase tracking-widest font-mono">MOD_LUXE_PRO</span>
@@ -287,7 +372,7 @@ export default function App() {
             <div className="order-1 lg:order-2 relative aspect-3/4 bg-white/[0.02] border border-white/10 flex items-center justify-center p-12 corner-bracket">
               <div className="absolute inset-0 opacity-10 blur-3xl bg-accent/20" />
               <img 
-                src="https://static.wixstatic.com/media/dfb3c4_b6f26321e375441caaf70f3e26f8cef5~mv2.jpg" 
+                src="https://static.wixstatic.com/media/5dbb0e_34e1cc51fb4e40ccb27fd994448198c0~mv2.jpg/v1/fill/w_662,h_686,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_8752%202.jpg" 
                 className="w-full h-full object-cover border border-white/5 grayscale group-hover:grayscale-0 transition-all duration-1000"
                 referrerPolicy="no-referrer"
               />
