@@ -145,7 +145,7 @@ export default function App() {
             ].map((loc, i) => (
               <div key={i} className="group cursor-pointer">
                 <div className="aspect-video overflow-hidden rounded-sm mb-3">
-                  <img src={loc.img} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500" />
+                  <img src={loc.img} className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" />
                 </div>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-white/50 group-hover:text-accent group-hover:translate-x-1 transition-all">{loc.name}</p>
               </div>
@@ -274,7 +274,7 @@ export default function App() {
               whileInView={{ opacity: 1, y: 0 }}
               className="md:col-span-8 group relative bg-luxury-grey rounded-sm overflow-hidden border border-white/5 corner-bracket"
             >
-              <img src="https://static.wixstatic.com/media/5090d3_06dc2345dd30400ab87636966e2cd0c6~mv2.jpg/v1/fill/w_1264,h_842,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC1382.jpg" className="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-editorial grayscale group-hover:grayscale-0" referrerPolicy="no-referrer" />
+              <img src="https://static.wixstatic.com/media/5090d3_06dc2345dd30400ab87636966e2cd0c6~mv2.jpg/v1/fill/w_1264,h_842,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/_DSC1382.jpg" className="w-full h-full object-cover opacity-40 group-hover:scale-105 transition-editorial" referrerPolicy="no-referrer" />
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent h-full" />
               <div className="absolute bottom-12 left-12">
                 <span className="text-[10px] font-bold text-accent mb-4 block uppercase tracking-widest font-mono">MOD_LUXE_PRO</span>
@@ -373,7 +373,7 @@ export default function App() {
               <div className="absolute inset-0 opacity-10 blur-3xl bg-accent/20" />
               <img 
                 src="https://static.wixstatic.com/media/5dbb0e_34e1cc51fb4e40ccb27fd994448198c0~mv2.jpg/v1/fill/w_662,h_686,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/IMG_8752%202.jpg" 
-                className="w-full h-full object-cover border border-white/5 grayscale group-hover:grayscale-0 transition-all duration-1000"
+                className="w-full h-full object-cover border border-white/5 transition-all duration-1000"
                 referrerPolicy="no-referrer"
               />
               {/* Technical Overlay */}

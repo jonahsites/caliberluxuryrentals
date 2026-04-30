@@ -114,7 +114,7 @@ const Inventory: React.FC<InventoryProps> = ({ onClose }) => {
                   <img 
                     src={car.image} 
                     alt={car.name} 
-                    className="w-full h-full object-cover grayscale opacity-60 group-hover:scale-110 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
+                    className="w-full h-full object-cover opacity-60 group-hover:scale-110 group-hover:opacity-100 transition-all duration-700"
                     referrerPolicy="no-referrer"
                   />
                   {car.price > 1000 && (
