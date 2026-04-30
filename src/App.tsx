@@ -6,35 +6,26 @@ import { useState } from "react";
 
 const navLinks = [
   { name: "Home", href: "#home" },
-  { name: "Our Collection", type: "page" },
-  { name: "About Us", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Investors", href: "#" },
+  { name: "Fleet", type: "page" },
+  { name: "About", href: "#about" },
+  { name: "Contact", href: "#contact" },
+  { name: "FAQ", href: "#faq" },
+  { name: "Blog", href: "#" },
 ];
 
 const faqItems = [
-  { q: "What are the requirements to book?", a: "You must be at least 21 years old (25 for certain elite models), have a valid driver's license, and provide proof of full coverage insurance." },
-  { q: "What if I don't have full coverage insurance?", a: "We offer various rental car damage protection options. Please contact our team for details on opting in." },
-  { q: "Do I still need personal car insurance if I opt in for protection?", a: "Rental damage protection is not a substitute for personal liability insurance. Requirements vary, so please confirm with your agent." },
-  { q: "Can I add an additional driver to my rental?", a: "Yes, additional drivers can be added for a fee, provided they meet all age and insurance requirements." },
-  { q: "What if my insurance deductible is over $2,500?", a: "We may require an additional security deposit or supplemental coverage in certain high-deductible cases." },
-  { q: "Do you have any extra hidden fees?", a: "Transparency is key. We detail all costs upfront, including delivery, fuel, and security deposits." },
-  { q: "Insurance requirements for business rentals?", a: "Business rentals require commercial insurance coverage or a verified corporate policy. Contact us for specifics." },
-  { q: "Do you offer delivery service?", a: "Yes! We offer delivery to Miami International Airport (MIA), Fort Lauderdale (FLL), and custom locations across the Miami area." },
-  { q: "How many miles are included with my rental?", a: "Standard rentals typically include 100-150 miles per day. Excess mileage fees apply thereafter." },
-  { q: "What is your security deposit policy?", a: "A refundable security deposit is required for all rentals. The amount varies based on the vehicle selected." },
-  { q: "What is your cancellation policy?", a: "Cancellations made 72+ hours in advance are eligible for a credit. Late cancellations may incur fees." },
-  { q: "Do you offer pick-up or drop-off outside of business hours?", a: "Yes, we offer flexible pick-up and drop-off options. Please coordinate with our team in advance for after-hours service." },
-  { q: "Do you offer roadside assistance?", a: "Every rental includes 24/7 roadside assistance for your peace of mind while exploring the Miami area." },
-  { q: "Less than 72 hour reservation?", a: "While we prefer advance booking, we can often accommodate last-minute requests. Check availability directly for same-day requests." },
-  { q: "Do you offer military discount?", a: "We are proud to support our service members. Please inquire about our military discount program when booking." },
+  { q: "Where can you deliver in Austin and surrounding areas?", a: "We deliver anywhere in North Austin. From high-rises and hotels to event venues, curbside drop-offs, and private homes, we make it effortless. Whether it's a tech campus, residential community, or retail destination, we bring the vehicle directly to you." },
+  { q: "Can I book last-minute?", a: "Austin moves fast and so do we. While we recommend booking ahead, our concierge team specialized in accelerated booking can often have you behind the wheel in under 90 minutes." },
+  { q: "Is insurance required?", a: "Yes, all rentals require proof of full coverage insurance. We also offer supplemental protection options for peace of mind during your Austin excursion." },
+  { q: "Do you offer hourly rentals for events?", a: "We primarily focus on daily and weekly rentals to ensure our fleet remains in peak condition, but we offer custom packages for events and production. Contact our concierge for a bespoke quote." },
+  { q: "What are the age requirements?", a: "Drivers must be 21+ for luxury models and 25+ for our elite exotic collection, along with a valid driver's license and clean record." },
 ];
 
 const specs = [
-  { val: "$715", label: "Starting / Day" },
-  { val: "Elite", label: "Collection" },
-  { val: "MIAMI", label: "Coverage" },
-  { val: "24/7", label: "Support" },
+  { val: "25+", label: "Elite Fleet" },
+  { val: "1000+", label: "Booked Trips" },
+  { val: "AUSTIN", label: "Coverage" },
+  { val: "5-STARS", label: "Google Rating" },
 ];
 
 export default function App() {
@@ -58,11 +49,11 @@ export default function App() {
       <nav className="fixed top-8 left-1/2 -translate-x-1/2 z-100 flex items-center gap-2 px-2 py-2 bg-black/40 backdrop-blur-xl border border-white/10 rounded-full pointer-events-auto">
         <div className="flex items-center gap-3 px-6 py-2 border-r border-white/10">
           <img 
-            src="/Screenshot 2026-04-24 at 3.42.13 PM.png" 
-            alt="Private Keys" 
-            className="h-6 w-auto"
+            src="https://static.wixstatic.com/media/5090d3_f70111a025c94494949f2bb9eaa78ef3~mv2.png/v1/crop/x_0,y_25,w_931,h_641/fill/w_212,h_146,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1.png" 
+            alt="Caliber Luxury Rentals" 
+            className="h-8 w-auto"
           />
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white hidden md:block">Private Keys</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-white hidden md:block">Caliber Luxe</span>
         </div>
         <div className="flex items-center gap-1 md:gap-4 px-2">
           {navLinks.map((link, i) => (
@@ -112,12 +103,12 @@ export default function App() {
               </h1>
               <div className="grid grid-cols-2 gap-12 max-w-md border-t border-white/10 pt-12">
                 <div>
-                  <p className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Curated Fleet</p>
-                  <p className="text-sm font-medium leading-relaxed font-serif italic text-white/80">Automotive masterpieces selected for the discerning traveler.</p>
+                  <p className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Fleet Scale</p>
+                  <p className="text-sm font-medium leading-relaxed font-serif italic text-white/80">Austin's most comprehensive registry of elite motorcars.</p>
                 </div>
                 <div>
                   <p className="text-[9px] uppercase tracking-widest text-white/30 mb-2">Service Hubs</p>
-                  <p className="text-sm font-medium leading-relaxed">Miami / Tampa / Orlando / NY.</p>
+                  <p className="text-sm font-medium leading-relaxed">North Austin / Downtown / Domain / Tech Ridge.</p>
                 </div>
               </div>
             </motion.div>
@@ -147,8 +138,8 @@ export default function App() {
               <div className="absolute bottom-8 left-8 right-8">
                 <div className="flex justify-between items-end">
                   <div>
-                    <p className="text-4xl font-bold mb-1 tracking-tighter">PRIVATE KEYS</p>
-                    <p className="text-[10px] uppercase tracking-[0.4em] text-accent font-bold">Unrivaled Selection</p>
+                    <p className="text-4xl font-bold mb-1 tracking-tighter">CALIBER LUXE</p>
+                    <p className="text-[10px] uppercase tracking-[0.4em] text-accent font-bold">Austin's Leading Registry</p>
                   </div>
                   <MousePointer2 className="text-white/20 -rotate-12" size={32} />
                 </div>
@@ -202,8 +193,8 @@ export default function App() {
               <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent h-full" />
               <div className="absolute bottom-12 left-12">
                 <span className="text-[10px] font-bold text-accent mb-4 block uppercase tracking-widest font-mono">MOD_LUXE_PRO</span>
-                <h3 className="text-4xl font-bold mb-4 uppercase">Elegant Portraits</h3>
-                <p className="text-white/40 text-sm max-w-xs uppercase tracking-widest leading-loose">High-fidelity imagery for our most prestigious marques.</p>
+                <h3 className="text-4xl font-bold mb-4 uppercase">Streamlined Booking</h3>
+                <p className="text-white/40 text-sm max-w-xs uppercase tracking-widest leading-loose">Reserve online in minutes. No hidden fees. No guesswork. Just premium service.</p>
               </div>
               <div className="absolute top-12 right-12 text-3xl font-bold text-white/10 group-hover:text-accent/40 transition-colors">01</div>
             </motion.div>
@@ -216,10 +207,10 @@ export default function App() {
             >
               <div className="text-black">
                 <span className="text-[10px] font-bold text-black/50 mb-4 block uppercase tracking-widest font-mono">MOD_ROM_PKG</span>
-                <h3 className="text-4xl font-bold mb-6 uppercase">Goldline Journey</h3>
+                <h3 className="text-4xl font-bold mb-6 uppercase">Fleet Versatility</h3>
               </div>
               <div className="flex flex-col gap-6">
-                <p className="text-black/70 text-xs uppercase tracking-[0.2em] leading-relaxed">Elevate your presence with bespoke livery and private entry concierge services.</p>
+                <p className="text-black/70 text-xs uppercase tracking-[0.2em] leading-relaxed">From business meetings to weekend getaways, we deliver the right vehicle for the right Austin moment.</p>
                 <ArrowUpRight size={48} className="text-black/20 group-hover:text-black transition-all transform group-hover:translate-x-2 group-hover:-translate-y-2" />
               </div>
             </motion.div>
@@ -235,8 +226,8 @@ export default function App() {
                   <Phone size={20} className="text-accent" />
                 </div>
                 <div>
-                  <h4 className="text-lg font-bold mb-2 uppercase">24/7 Logistics</h4>
-                  <p className="text-white/30 text-[10px] uppercase tracking-widest leading-relaxed">Round-the-clock technical and logistical support for all clients.</p>
+                  <h4 className="text-lg font-bold mb-2 uppercase">Austin Concierge</h4>
+                  <p className="text-white/30 text-[10px] uppercase tracking-widest leading-relaxed">We deliver anywhere in North Austin—from high-rises to tech campuses.</p>
                 </div>
               </div>
             </motion.div>
@@ -252,8 +243,8 @@ export default function App() {
                   <div className="w-16 h-16 border border-white/10 rounded-full animate-pulse" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-3xl font-bold mb-4 uppercase">Bespoke Valet Delivery</h3>
-                  <p className="text-white/40 text-sm uppercase tracking-widest leading-loose">Seamless door-to-door transit and personalized handover at any of our served multi-state locations.</p>
+                  <h3 className="text-3xl font-bold mb-4 uppercase">Austin Exotic Rental</h3>
+                  <p className="text-white/40 text-sm uppercase tracking-widest leading-loose">Skip the runaround. Speak directly with our concierge team or reserve online in under 90 seconds.</p>
                 </div>
                 <button className="px-8 py-4 bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-widest hover:bg-accent hover:text-black transition-colors shrink-0">Inquire</button>
               </div>
@@ -271,14 +262,14 @@ export default function App() {
                 <div className="w-20 h-[1px] bg-accent" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.8em] text-accent">Core Protocol</span>
               </div>
-              <h2 className="text-7xl md:text-9xl font-serif font-bold tracking-tighter uppercase leading-[0.85] mb-12">Total <br/> <span className="text-outline">Excellence.</span></h2>
+              <h2 className="text-7xl md:text-9xl font-serif font-bold tracking-tighter uppercase leading-[0.85] mb-12">Total <br/> <span className="text-outline">Assurance.</span></h2>
               <div className="space-y-8 text-white/50 text-xl leading-relaxed font-light font-mono">
                 <p>
-                  &gt; PRIVATE KEYS IS MORE THAN RENTALS.<br/>
-                  &gt; WE ARE THE PREMIER OPERATORS OF MIAMI, TAMPA, ORLANDO & NY.
+                  &gt; CALIBER LUXURY RENTALS IS AUSTIN'S PREMIER OPERATOR.<br/>
+                  &gt; WE OWN WHAT WE RENT. NO BROKERS. NO EXCUSES.
                 </p>
                 <p className="text-base text-white/30 uppercase tracking-widest leading-loose">
-                  Our fleet is a curated selection of automotive perfection. We provide the entry to the most exclusive destinations, maintained to obsessive standards of excellence and delivered with absolute discretion.
+                  Our fleet is sharp, reliable, and ready when you are. We serve clients who expect quality and consistency, whether it’s for business, special events, or the pure joy of the drive across the Texas Hill Country.
                 </p>
               </div>
               <div className="mt-16 grid grid-cols-2 gap-12 border-t border-white/5 pt-16">
@@ -314,19 +305,19 @@ export default function App() {
           <div className="col-span-1 lg:col-span-1">
             <div className="flex items-center gap-4 mb-12">
               <img 
-                src="/Screenshot 2026-04-24 at 3.42.13 PM.png" 
-                alt="Private Keys" 
-                className="h-10 w-auto"
+                src="https://static.wixstatic.com/media/5090d3_f70111a025c94494949f2bb9eaa78ef3~mv2.png/v1/crop/x_0,y_25,w_931,h_641/fill/w_212,h_146,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1.png" 
+                alt="Caliber Luxury Rentals" 
+                className="h-12 w-auto"
               />
               <div>
-                <span className="text-xl font-bold tracking-tighter text-white uppercase leading-none block">Private Keys</span>
-                <span className="text-[10px] tracking-[0.4em] text-accent font-bold uppercase mt-1">Premier Registry</span>
+                <span className="text-xl font-bold tracking-tighter text-white uppercase leading-none block">Caliber Luxury</span>
+                <span className="text-[10px] tracking-[0.4em] text-accent font-bold uppercase mt-1">Austin Registry</span>
               </div>
             </div>
             <div className="flex flex-col gap-4 text-[9px] font-mono uppercase tracking-[0.2em] text-white/30">
-              <p>REGION: MIAMI_TERRITORY</p>
-              <p>STATUS: UNWAVERING_SERVICE</p>
-              <p>ESTABLISHED: MMXXIV</p>
+              <p>REGION: AUSTIN_NORTH_TX</p>
+              <p>CONTACT: 512-998-1047</p>
+              <p>STATUS: OPERATIONAL_24_7</p>
             </div>
           </div>
 
@@ -340,25 +331,32 @@ export default function App() {
           </div>
 
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-[0.6em] mb-12 text-accent">Contact Protocol</h4>
-            <div className="flex flex-col gap-8 text-[11px] font-bold uppercase tracking-[0.3em] text-white/30">
-              <p>Direct: FL_NY_TERRITORIES</p>
-              <p>Secure: ENCRYPTED_INBOX</p>
-              <p>Global: HUB_LOGISTICS</p>
+            <h4 className="text-[10px] font-bold uppercase tracking-[0.6em] mb-12 text-accent">Connect</h4>
+            <div className="flex flex-col gap-8 text-[11px] font-bold uppercase tracking-[0.3em] text-white/50">
+              {["Instagram", "WhatsApp", "LinkedIn", "YouTube"].map(label => (
+                <a key={label} href="#" className="hover:text-accent transition-colors w-fit">{label}</a>
+              ))}
             </div>
           </div>
 
           <div className="relative p-12 bg-white/[0.02] border border-white/10 corner-bracket overflow-hidden group">
             <div className="absolute inset-0 bg-accent/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500" />
-            <h4 className="relative text-[10px] font-black uppercase tracking-[0.4em] mb-8 text-white">Private Inquiry</h4>
-            <button className="relative w-full py-5 bg-accent text-black text-[10px] font-black uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all hud-glow">
-              Initialize Experience
+            <h4 className="relative text-[10px] font-black uppercase tracking-[0.4em] mb-8 text-white">Join our community</h4>
+            <div className="relative mb-6">
+              <input 
+                type="email" 
+                placeholder="EMAIL ADDRESS" 
+                className="w-full bg-transparent border-b border-white/20 pb-2 text-[10px] font-bold focus:outline-none focus:border-accent transition-colors placeholder:text-white/20"
+              />
+            </div>
+            <button className="relative w-full py-4 bg-accent text-black text-[10px] font-black uppercase tracking-[0.3em] hover:bg-white hover:text-black transition-all hud-glow">
+              Stay Updated
             </button>
           </div>
         </div>
 
         <div className="max-w-[1400px] mx-auto border-t border-white/5 pt-10 flex justify-between items-center">
-          <p className="text-[9px] font-mono tracking-[0.4em] text-white/10 uppercase">© 2026 PRIVATE_KEYS_OPERATIONS // ALL_RIGHTS_RESERVED.</p>
+          <p className="text-[9px] font-mono tracking-[0.4em] text-white/10 uppercase">© 2025 CALIBER_LUXURY_OPERATIONS // DESIGNED BY REY STRATEGIES.</p>
           <div className="hidden md:flex gap-10">
             {["Terms", "Privacy", "System"].map(link => (
               <a key={link} href="#" className="text-[9px] font-mono tracking-[0.4em] text-white/10 hover:text-accent transition-colors uppercase">{link}</a>

@@ -50,7 +50,7 @@ const sections = [
   {
     label: "03 — Pure Elegance",
     title: "McLaren\n570S Coupe",
-    desc: "The art of grand touring. Lightweight carbon construction meets timeless design for the perfect coastal escape.",
+    desc: "The art of grand touring. Lightweight carbon construction meets timeless design for the perfect Hill Country escape.",
     tags: ["Carbon Monocell", "Signature Collection", "Starlight Black"],
     color: "#050505",
     accent: "#C5A47E"
